@@ -21,16 +21,11 @@ export const courses = [
     description: "Create content and marketing assets with practical AI tools.",
     titleClassName: "text-2xl leading-[32.4px]",
   },
-  {
-    number: "COURSE 03",
-    category: "AI Coding",
-    topics: "coding software development ai assisted programming",
-    title: "AI Coding",
-    image: coding.url,
-    description: "Learn practical coding workflows with AI tools.",
-    titleClassName: "text-2xl leading-[32.4px]",
-  },
 ];
+
+export function courseCoverFor(title: string | undefined): string | undefined {
+  return title === 'AI Coding' ? coding.url : courses.find(course => course.title === title)?.image;
+}
 
 export function filterCourses(query: string, filter: string) {
   const q = query.trim().toLowerCase();

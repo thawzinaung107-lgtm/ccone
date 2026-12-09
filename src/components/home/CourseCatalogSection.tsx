@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { academyQuery } from "@/lib/public-academy-query";
-import { courses as courseImages, featuredCourses } from "./courses";
+import { courses as courseImages, courseCoverFor, featuredCourses } from "./courses";
 import { responsiveImage } from "./responsive-images";
 import { BookOpen } from "lucide-react";
 import { priceLine } from "@/lib/enrollment-contact";
@@ -15,7 +15,7 @@ export function CourseCatalogSection({ query = "", selectedFilter = "All courses
   const { data } = useSuspenseQuery(academyQuery);
   const q = query.trim().toLowerCase();
   const available = compact ? featuredCourses(data.courses) : data.courses;
-  const visible = available.filter(c => (selectedFilter === 'All courses' || c.category === selectedFilter) && (!q || [c.title, c.description, c.category, courseImages.find(i => i.title === c.title)?.topics ?? ''].join(' ').toLowerCase().includes(q))).map((c, index) => ({ ...c, number: `COURSE ${String(index + 1).padStart(2, '0')}`, image: courseImageSrc(c.thumbnail, courseImages.find(i => i.title === c.title)?.image), titleClassName: courseImages.find(i => i.title === c.title)?.titleClassName || 'text-2xl leading-8' }));
+  const visible = available.filter(c => (selectedFilter === 'All courses' || c.category === selectedFilter) && (!q || [c.title, c.description, c.category, courseImages.find(i => i.title === c.title)?.topics ?? ''].join(' ').toLowerCase().includes(q))).map((c, index) => ({ ...c, number: `COURSE ${String(index + 1).padStart(2, '0')}`, image: courseImageSrc(c.thumbnail, courseCoverFor(c.title)), titleClassName: courseImages.find(i => i.title === c.title)?.titleClassName || 'text-2xl leading-8' }));
   if (compact && visible.length === 0) return null;
   if (visible.length === 0) {
     return (
