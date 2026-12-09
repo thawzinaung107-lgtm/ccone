@@ -10,6 +10,9 @@ describe('course cover image links', () => {
     expect(courseImageSrc(' https://cdn.example.com/c.png ', '/a.jpg')).toBe('https://cdn.example.com/c.png');
     expect(courseImageSrc('/assets/c.webp')).toBe('/assets/c.webp');
   });
+  it('uses the local cover for an imported Lovable-only thumbnail', () => {
+    expect(courseImageSrc('/__l5e/assets-v1/id/ai-coding-cover.webp', '/covers/ai-coding.webp')).toBe('/covers/ai-coding.webp');
+  });
   it('rejects unsafe or non-image schemes', () => {
     for (const v of ['javascript:alert(1)', '//evil.example/x.png', 'data:text/html;base64,AA', 'ftp://x/y.png', '']) expect(isUsableImageLink(v)).toBe(false);
   });

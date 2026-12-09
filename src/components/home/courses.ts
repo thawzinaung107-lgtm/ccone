@@ -1,5 +1,6 @@
 import strategy from "@/assets/myanmar-strategy-home-desktop.png.asset.json";
 import creation from "@/assets/myanmar-creation-home-desktop.png.asset.json";
+import coding from "@/assets/ai-coding-cover.webp.asset.json";
 
 export const courses = [
   {
@@ -18,6 +19,15 @@ export const courses = [
     title: "AI Content Creation",
     image: creation.url,
     description: "Create content and marketing assets with practical AI tools.",
+    titleClassName: "text-2xl leading-[32.4px]",
+  },
+  {
+    number: "COURSE 03",
+    category: "AI Coding",
+    topics: "coding software development ai assisted programming",
+    title: "AI Coding",
+    image: coding.url,
+    description: "Learn practical coding workflows with AI tools.",
     titleClassName: "text-2xl leading-[32.4px]",
   },
 ];

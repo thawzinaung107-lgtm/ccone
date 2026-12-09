@@ -4,9 +4,6 @@ import { ChevronDown } from 'lucide-react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { academyQuery } from '@/lib/public-academy-query';
 import { guideVideo } from '@/lib/guide-video';
-import signin from '@/assets/guides/guide-signin.webp.asset.json';
-import password from '@/assets/guides/guide-password.webp.asset.json';
-import course from '@/assets/guides/guide-course.webp.asset.json';
 
 type Step = { caption: string; image?: string };
 type Flow = { id: string; title: string; steps: Step[] };
@@ -16,15 +13,15 @@ const flows: Flow[] = [
     { caption: 'Sign in စာမျက်နှာမှာ Create an account ကိုနှိပ်ပါ။' },
     { caption: 'အီးမေးလ်၊ Viber / ဖုန်းနံပါတ်နဲ့ စကားဝှက်ကို ထည့်ပါ။ စကားဝှက်က အနည်းဆုံး 10 လုံး၊ အင်္ဂလိပ်စာလုံးနဲ့ နံပါတ် ပါရပါမယ်။' },
     { caption: 'အီးမေးလ်ထဲ ရောက်လာတဲ့ ကုဒ်ကို ထည့်ပြီး Verify email ကိုနှိပ်ပါ။' },
-    { caption: 'နောက်တစ်ခါဝင်ရင် အီးမေးလ်နဲ့ စကားဝှက်ထည့်ပြီး Sign in ကိုနှိပ်ပါ။', image: signin.url },
+    { caption: 'နောက်တစ်ခါဝင်ရင် အီးမေးလ်နဲ့ စကားဝှက်ထည့်ပြီး Sign in ကိုနှိပ်ပါ။' },
   ] },
   { id: 'guide-payment', title: 'သင်တန်းကြည့်နည်း', steps: [
-    { caption: 'All courses မှာ သင်တန်းကိုနှိပ်ပြီး ဈေးနှုန်းနဲ့ ကြည့်ခွင့်ရက်ကို ကြည့်ပါ။', image: course.url },
+    { caption: 'All courses မှာ သင်တန်းကိုနှိပ်ပြီး ဈေးနှုန်းနဲ့ ကြည့်ခွင့်ရက်ကို ကြည့်ပါ။' },
     { caption: 'သင်တန်းဖွင့်ပေးပြီးရင် My courses မှာ ပေါ်လာပါမယ်။ သင်ခန်းစာကိုနှိပ်ပြီး ကြည့်ပါ။' },
     { caption: 'သင်တန်းမပေါ်သေးရင် ပေးထားတဲ့ အီးမေးလ်နဲ့ ဝင်ထားတာ ဟုတ်မဟုတ် စစ်ပါ။ မရသေးရင် Messenger / Viber ကနေ မေးပါ။' },
   ] },
   { id: 'guide-password', title: 'စကားဝှက်မေ့သွားရင်', steps: [
-    { caption: 'Sign in စာမျက်နှာမှာ Forgot password? ကိုနှိပ်ပါ။ အီးမေးလ်ထည့်ပြီး Send reset link ကိုနှိပ်ပါ။', image: password.url },
+    { caption: 'Sign in စာမျက်နှာမှာ Forgot password? ကိုနှိပ်ပါ။ အီးမေးလ်ထည့်ပြီး Send reset link ကိုနှိပ်ပါ။' },
     { caption: 'အီးမေးလ်ထဲက လင့်ခ်ကိုဖွင့်ပါ။ စကားဝှက်အသစ်ကို နှစ်ခါထည့်ပြီး သိမ်းပါ။' },
   ] },
 ];
