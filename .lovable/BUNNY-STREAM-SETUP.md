@@ -1,0 +1,70 @@
+# Bunny Stream — API verified, protected playback blocked
+
+## Current workflow (23:24 UTC request) — supersedes manual checks below
+- Admin: Courses → Lessons → Add lesson → choose video → Upload lesson. Upload goes straight to Bunny via presigned TUS (12-hour window bound to one new video); progress, cancel/retry/resume, then Processing → Ready; publishes automatically when ready if chosen.
+- Security is checked automatically (no checkboxes): unsigned/expired links refused, signed links play, other sites refused, direct HLS refused. Last live probe: all PASS; preview address allowed; published address NOT yet allowed (one-time Bunny allowed-domains entry when publishing).
+- Not yet proven: a real upload → encode → student signed playback, and Myanmar no-VPN playback.
+
+Status: **LIBRARY API VERIFIED / PLAYBACK BLOCKED**. This document does not create a library, purchase service or authorize publication. Keep the existing Lovable Cloud/database and keep this project unpublished. Do not send keys in chat or commit credentials.
+
+## Implemented secure skeleton — 22:57 UTC request
+Final verification: 67 tests PASS / 1 live-mutating SKIP; automatic build OK; basic security clear and 56 production dependencies without known vulnerabilities. Desktop/mobile empty-state/privacy/redirect checks pass. SQL invariant assertions and isolated mocks do not prove live populated enrollment/device behavior; no positive real playback claim.
+
+Private encrypted `lesson_bunny_videos` and admin-only `bunny_security_checks` were added via managed additive migrations; no actual mappings/confirmations/lessons/enrollments exist. Public lesson metadata contains no GUID or URL. Admin Course → Curriculum now offers paginated library video selection, READY-only assignment/unassignment to a saved draft lesson, ownership/license acknowledgment and confirmation. Provider GUID/library/processing validation and DB admin/draft trigger protect direct calls. Token-key rotation invalidates mapping decryption; admin must remap.
+
+Admin Settings → Bunny security verification requires personally checked embed auth, preview referrer, unsigned iframe denial/signed success, and direct HLS/segment/download denial. Confirmation is library-bound and expires after 24 hours; it is an owner attestation, not automated proof, and changes no Bunny setting. All boxes default unchecked; no security record created this turn. Library API key cannot reliably establish these controls; do not use account-wide credentials to bypass that limitation.
+
+`getLessonPlayback` accepts lesson ID and local browser token only, verifies live server session/user, same-session active browser and revoked sibling tokens, course/lesson enrollment and publication, security attestation, private mapping and provider READY status. It rechecks DB authorization after provider GET, then returns exact iframe SHA256 signed URL expiring in 300 seconds with private/no-store headers. GUID is stored encrypted and only decrypted server-side after guarded caller-JWT function; no unrestricted admin data access. Every refresh reauthorizes; already issued URLs can remain valid up to five minutes. Learning player is explicit, stops on expiry/lesson switch, and progress/completion remain disabled until validated Bunny events. Existing `getLearning` remains blocked.
+
+HUMAN REQUIRED sequence: owner admin saves a legitimate draft module/lesson, selects licensed READY video, confirms assignment; separately publishes lesson only when appropriate; personally tests provider security/allowlist/unsigned-vs-signed/direct-media denial and records four checks. Only after authorized real enrollment/device testing may student playback be verified, followed by Myanmar no-VPN tests. No lesson creation, enrollment, publication, upload or payment action was performed by this implementation. Positive real playback and admin mapping UI remain BLOCKED without those owner actions.
+
+Current re-test (2026-11-13, 22:44 UTC request): `BUNNY_STREAM_LIBRARY_ID`, `BUNNY_STREAM_API_KEY`, `BUNNY_STREAM_TOKEN_KEY` are all present in managed secrets and server runtime. Library identifier is valid positive-integer configuration. Read-only Stream library videos GET returned HTTP 200 and 3 records; no video details or credentials exposed. The exact new server helper verified HTTP 200 at 22:46 UTC. Token key was never sent to API or browser; its presence is not proof of correctness. 0 LMS lessons/enrollments; no private GUID mapping, signer or upload workflow. Nothing uploaded/purchased, no records or publication settings changed. Earlier 22:30 missing-settings result is superseded.
+
+Admin Settings now contains **Bunny Stream connection → Check connection**. The authenticated server function verifies the caller's server-managed admin role before inspecting settings or performing GET; returns only booleans, sanitized HTTP/status and checked-at time, with no-store caching. It does not enable playback. Anonymous/current non-admin rejection tested; actual admin UI success and hosted deployed environment are HUMAN REQUIRED/unverified while unpublished. Local server helper success is not a deployment claim.
+
+Verification: 52 tests PASS / 1 live-mutating SKIP; automatic build OK, basic security clear and 56 production dependencies without known vulnerabilities; private-read and desktop/mobile redirect/MCP checks PASS. Owner must still confirm library token authentication, exact preview referrer, correct signing key, licensed video/lesson mapping and direct HLS/CDN protection. Myanmar no-VPN playback is HUMAN REQUIRED only after protected integration.
+
+## 1. Create the library yourself when ready
+1. Sign in to your own Bunny account. Review current storage, delivery, minimum monthly usage, replication and optional DRM costs before proceeding. Creating/uploading may incur charges; nothing has been purchased by Lovable.
+2. Open Stream and create a video library named **AI Marketing Academy LMS**.
+3. Choose **Standard** for broader network coverage/low latency, or **Volume** for lower-cost large video delivery using fewer locations. These are delivery tiers, not the free-versus-premium encoding options. Standard is a reasonable initial choice for Myanmar testing, but neither tier guarantees Myanmar reachability. Compare actual local-network results before choosing for production. [Delivery tiers](https://bunny.net/docs/stream/delivery-tiers), [pricing](https://bunny.net/docs/stream/pricing).
+4. Review storage replication locations. If Singapore is offered for this library/account, optionally enable it after reviewing the extra storage cost. It is replication, not a guarantee of Singapore-only delivery or Myanmar availability.
+
+## 2. Protect the library before uploading
+1. In the library's Security settings, enable **Embed view token authentication** for the Bunny player. Later the app must authorize the actual student, active enrollment, unexpired access and current registered nonrevoked session before issuing a short-lived signed embed. An unsigned embed must fail. [Embed token authentication](https://bunny.net/docs/stream/token-authentication).
+2. Configure allowed domains/referrer restrictions for only the actual app origins. Current Lovable preview host: `id-preview--57ce9992-64d0-4435-8a61-143476b51606.lovable.app`. The localhost test origin is not the hosted preview origin; only add a local test host if deliberately needed and supported. Do not allow all Lovable domains with a broad wildcard.
+3. The reserved primary host `codebase-new-home-journey.lovable.app` is **not currently published**. No custom domain is configured. If an owner later separately authorizes publication or a custom domain, update allowed domains to those actual hosts; do not change DNS or visibility now. Follow Bunny's field format (host/domain versus URL) and check the actual request referrer. Referrer restrictions supplement authorization; they are not a substitute for it.
+4. Embed tokens protect the iframe, not automatically every alternate media path. Review **CDN token authentication** on the Stream-associated Pull Zone to protect direct media URLs; coordinate this with the future player integration so HLS playlists and segments continue working. Do not simply enable a setting and assume media is secured. Bunny documents separate embed and CDN protection layers. [Stream security](https://bunny.net/docs/stream/security).
+5. In Encoding, disable **MP4 fallback** and **Keep original files** before the demo upload where available. Do not expose original/download/direct-play/MP4 URLs in the LMS or add an insecure fallback when signing fails. These settings alone do not protect HLS or eliminate all stable media URLs. Existing uploaded encodings may need separate cleanup; check Bunny's options rather than assuming a switch deletes prior files. [Encoding](https://bunny.net/docs/stream/encoding), [storage structure](https://bunny.net/docs/stream/storage-structure).
+6. DRM is optional and may carry extra costs/device constraints; it is not required for this initial setup. Tokens/referrer checks cannot prevent all screen recording or authorized-user copying. Assess DRM only after basic protected playback is proven.
+
+## 3. Upload an owner-owned short demo
+1. Upload a short MP4 you own or are licensed to use through Stream → this library → Manage library.
+2. Wait for processing to finish. Record its video GUID and library ID (identifiers, not keys).
+3. Do not create a fake paid lesson or enrollment to test it. The existing public stock sample remains separate from course playback. No permanent embed should be pasted into the app now.
+
+## 4. Distinguish the keys, then configure securely later
+| Setting name | Where the owner obtains it | Handling |
+| --- | --- | --- |
+| `BUNNY_STREAM_LIBRARY_ID` | Library identifier | Nonsecret configuration; may be stored alongside the secure configuration for convenience. |
+| `BUNNY_STREAM_API_KEY` | This Stream library's API page/key | **Secret** for library API management; not the account-wide API key and not an embed signing key. |
+| `BUNNY_STREAM_TOKEN_KEY` | Library Security → Token authentication key card | **Secret** for playback signing. Bunny may label this field “API key”; it is different from the library Stream API key. Verify CDN signing configuration against Bunny documentation; do not substitute a generic CDN/account key. |
+| `BUNNY_STREAM_PLAYER_HOSTNAME` (optional) | Actual supported Bunny player host or separately configured player host | Nonsecret hostname only; not the app domain. Default documented player host is `player.mediadelivery.net`. |
+| `BUNNY_STREAM_VIDEO_GUID` (optional demo mapping) | Uploaded demo video's identifier | Nonsecret identifier; not proof of authorization or playback readiness. |
+
+When ready for a separately requested integration, add the two private keys yourself in **Project Settings → Secrets**, under the exact names above. Never put them in a frontend environment variable, source code, this document, screenshots, chat, or a committed `.env`. Do not generate random substitutes: these values must come from Bunny. No credentials were collected, saved, printed or requested during this task.
+
+Adding settings alone does **not** connect Bunny: the authenticated server signing and lesson mapping still need implementation and verification. Playback remains blocked until that work is explicitly requested and completed. [Server signing and key distinction](https://bunny.net/docs/stream/player/signed-embeds).
+
+### Future signer contract — not implemented
+Use `SHA256_HEX(tokenKey + videoGUID + expires)` with no separators, where `expires = floor(now/1000) + 300`. This is concatenated SHA-256, not HMAC. The requested iframe is `https://iframe.mediadelivery.net/embed/{libraryID}/{videoGUID}?token=...&expires=...`; current official [signed-embed examples](https://docs.bunny.net/stream/player/signed-embeds) show `player.mediadelivery.net`, so verify the actual supported iframe host before integration. [Official token algorithm](https://docs.bunny.net/docs/stream-embed-token-authentication) also specifies hex SHA-256 and Unix seconds.
+
+An authenticated server function must first verify current user, live nonrevoked session/registered browser (including session-wide revocation), active unexpired course enrollment, published lesson/course relationship and a private server-controlled GUID/library mapping. No client-supplied GUID, permanent URL, public loader/cache, log or MCP signing tool. Keep `getLearning` blocked until implemented and tested; store mappings outside anonymously readable lesson metadata. Configure direct HLS/CDN protection separately and verify playlist/segment denial while the authorized player works. Library API upload/processing workflow remains a separate future admin-only task; API key is not the token key.
+
+## 5. Acceptance before any launch
+- Real owner Google admin access, consenting student's admin denial, two allowed browsers/third denied, real device revocation/new-session recovery and real server logout rejection remain HUMAN REQUIRED.
+- Verify unsigned/expired/wrong-video embed denial, alternate/direct/original/MP4 and HLS protection, allowlisted preview referrer, no key in browser/network responses, and existing enrollment/session/device enforcement.
+- Test short token expiry and denial of new streams after course expiry/device revocation; existing buffered playback may outlast the authorization check, so record the actual behavior.
+- Real Myanmar desktop/mobile, local broadband/mobile data, no VPN: start, sustained playback, seek/resume, reconnect and denial paths. A public stock sample is not a protected streaming test.
+- Keep money collection closed until separately approved real prices, access terms, receiving details and legitimate payment workflow tests exist. DEMO instructions are never real receiving details.
+- Do not publish, deploy, change domain, create Bunny resources or incur charges on the owner's behalf.

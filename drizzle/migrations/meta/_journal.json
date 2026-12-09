@@ -1,0 +1,202 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794540609260,
+      "tag": "0000_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794543507941,
+      "tag": "0001_lms_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794543566427,
+      "tag": "0002_lms_receipts_access_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794543868923,
+      "tag": "0003_lms_admin_profiles_and_session_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794544243191,
+      "tag": "0004_lms_reissue_code_and_device_session_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794546618682,
+      "tag": "0005_redeem_attempt_limit_and_function_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794546965350,
+      "tag": "0006_has_role_caller_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794568152420,
+      "tag": "0007_launch_payment_and_session_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794610675510,
+      "tag": "0008_private_bunny_mapping_and_playback_gate",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794610829599,
+      "tag": "0009_bind_bunny_security_to_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794612466852,
+      "tag": "0010_simple_lesson_video_upload",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794657685585,
+      "tag": "0011_add_preserving_draft_video_mapping",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795057592338,
+      "tag": "0012_device_free_playback_v2",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795138475765,
+      "tag": "0013_course_covers_admin_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795228260794,
+      "tag": "0014_private_lesson_covers",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795228963019,
+      "tag": "0015_student_lesson_cover_entitlement",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795230746942,
+      "tag": "0016_manual_lesson_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795236648383,
+      "tag": "0017_phase3_auto_lesson_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795256522320,
+      "tag": "0018_in_app_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795327073508,
+      "tag": "0019_course_homepage_featured",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795349888580,
+      "tag": "0020_team_access_disabled_preparation",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795366102806,
+      "tag": "0021_team_access_cutover_disabled",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795406157645,
+      "tag": "0022_team_progress_scope_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796358003236,
+      "tag": "0023_grant_access_by_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796358348196,
+      "tag": "0024_access_grants_least_privilege",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796361579052,
+      "tag": "0025_profile_phone_on_signup",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796362283968,
+      "tag": "0026_audit_reports_super_admin_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796684584337,
+      "tag": "0027_gate_receipt_uploads_by_payment_instructions",
+      "breakpoints": true
+    }
+  ]
+}
