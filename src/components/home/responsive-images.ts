@@ -40,5 +40,7 @@ export function responsiveImage(src: string | undefined) {
   if (!src) return undefined;
   let path: string;
   try { path = new URL(src, "https://academy.invalid").pathname; } catch { return undefined; }
+  // Generated local covers have no matching Lovable responsive variants.
+  if (path.startsWith('/covers/')) return undefined;
   return images.find(image => image.original === path);
 }

@@ -9,5 +9,8 @@ export function isUsableImageLink(value: string | null | undefined): boolean {
 
 /** Course cover: a valid configured link, else the bundled artwork, else none. */
 export function courseImageSrc(thumbnail: string | null | undefined, fallback?: string): string | undefined {
-  return isUsableImageLink(thumbnail) ? thumbnail!.trim() : fallback;
+  const value = thumbnail?.trim();
+  // Lovable's private asset route is absent from standalone deployments.
+  if (value?.startsWith('/__l5e/assets-v1/')) return fallback;
+  return isUsableImageLink(value) ? value : fallback;
 }

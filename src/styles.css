@@ -9,15 +9,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-/* Same Inter variable font previously delivered by Google Fonts. */
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/__l5e/assets-v1/f7f3a76d-5a16-4113-97df-92a73da45844/inter-latin.woff2") format("woff2");
-}
-
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -74,7 +65,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: "Inter", Helvetica, Arial, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
   --color-ink: var(--ink);
   --color-subtle: var(--subtle);
   --color-surface: var(--surface);

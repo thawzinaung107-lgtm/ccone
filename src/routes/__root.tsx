@@ -16,7 +16,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/hooks/use-auth";
 import { prepareIdentityCache } from "@/lib/auth-cache";
-import interFont from "@/assets/inter-latin.woff2.asset.json";
 import logo from '@/assets/academy-logo.svg.asset.json';
 import { isProgressivePublicPath } from '@/lib/public-academy-query';
 import { PublicPagePending } from '@/components/academy/PublicLoading';
@@ -121,7 +120,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; init
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preload", as: "font", type: "font/woff2", href: interFont.url, crossOrigin: "anonymous" },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
   }),

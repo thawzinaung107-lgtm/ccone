@@ -1,5 +1,6 @@
 import strategy from "@/assets/myanmar-strategy-home-desktop.png.asset.json";
 import creation from "@/assets/myanmar-creation-home-desktop.png.asset.json";
+import coding from "@/assets/ai-coding-cover.webp.asset.json";
 
 export const courses = [
   {
@@ -21,6 +22,10 @@ export const courses = [
     titleClassName: "text-2xl leading-[32.4px]",
   },
 ];
+
+export function courseCoverFor(title: string | undefined): string | undefined {
+  return title === 'AI Coding' ? coding.url : courses.find(course => course.title === title)?.image;
+}
 
 export function filterCourses(query: string, filter: string) {
   const q = query.trim().toLowerCase();
