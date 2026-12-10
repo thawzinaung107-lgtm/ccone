@@ -10,7 +10,7 @@ export function NoCourseGuide({ email, settings, courses }: { email: string; set
   return <div className="max-w-3xl">
     <section aria-labelledby="enroll-guide" className="rounded-lg border bg-surface p-5 md:p-6">
       <h2 id="enroll-guide" className="text-xl font-semibold">How to get your course</h2>
-      <p lang="my" className="mt-3 whitespace-pre-line text-sm leading-7">{guidance}</p>
+      <p className="mt-3 whitespace-pre-line text-sm leading-7">{guidance}</p>
       {email && <p className="mt-4 text-sm">Your account email: <span className="break-all font-medium">{email}</span></p>}
       <EnrollContacts settings={settings} className="mt-5 sm:max-w-sm" />
     </section>

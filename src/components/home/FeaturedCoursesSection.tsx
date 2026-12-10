@@ -10,8 +10,8 @@ export function FeaturedCoursesSection() {
   if (!featuredCourses(data.courses).length) return null;
   return <section id="courses" aria-labelledby="courses-heading" className="scroll-mt-6 py-8 md:py-10">
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div><h2 id="courses-heading" className="text-2xl font-semibold md:text-3xl">အထူးရွေးချယ်ထားသော သင်တန်းများ</h2></div>
-      <Button asChild variant="outline"><Link to="/courses">သင်တန်းအားလုံး ကြည့်ရန်</Link></Button>
+      <div><h2 id="courses-heading" className="text-2xl font-semibold md:text-3xl">Featured courses</h2></div>
+      <Button asChild variant="outline"><Link to="/courses">Browse all courses</Link></Button>
     </div>
     <CourseCatalogSection compact />
   </section>;

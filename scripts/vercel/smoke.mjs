@@ -8,7 +8,7 @@ let fails = 0, n = 0; const ok = (c, m) => { n++; if (!c) fails++; console.log(`
 const get = async p => { const r = await fetch(base + p, { redirect: 'manual', headers: { accept: 'text/html,*/*' } }); return { r, t: await r.text() }; };
 const h = await get('/api/public/healthz'); ok(h.r.status === 200 && /"status":"ok"/.test(h.t), 'health endpoint answers from the server function');
 const home = await get('/'); ok(home.r.status === 200 && home.t.includes('<title>Collin AI Marketing Academy</title>'), 'home is server-rendered with the academy title');
-ok(home.t.includes('သင်တန်းအပ်နည်း'), 'home HTML contains the enrollment guide (SSR, not an empty shell)');
+ok(home.t.includes('How to enroll'), 'home HTML contains the enrollment guide (SSR, not an empty shell)');
 const asset = /(\/assets\/[A-Za-z0-9_.-]+\.js)/.exec(home.t)?.[1];
 if (asset) {
   const a = await fetch(base + asset); await a.arrayBuffer(); ok(a.status === 200, 'hashed asset is served');

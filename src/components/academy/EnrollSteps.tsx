@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
 import { Mail } from 'lucide-react';
 
-/** The one shared "how to enroll" guide. Client-supplied Burmese wording: change only on the owner's instruction. */
-export const ENROLL_HEADING = 'သင်တန်းအပ်နည်း';
+/** The one shared how-to-enroll guide. */
+export const ENROLL_HEADING = 'How to enroll';
 export const ENROLL_STEPS = [
-  { number: '၁', title: 'သင်တန်းရွေးပါ', body: 'Messenger ဒါမှမဟုတ် Viber ကနေ ဆက်သွယ်ပြီး သင်တန်းကြေး လွှဲပါ။' },
-  { number: '၂', title: 'အီးမေးလ်ပို့ပါ', body: 'အကောင့်ဝင်ဖို့ သုံးမယ့် အီးမေးလ်ကို အဲဒီစကားဝိုင်းမှာပဲ ပို့ပါ။' },
-  { number: '၃', title: 'စတင်လေ့လာပါ', body: 'သင်တန်းဖွင့်ပေးပြီးရင် အဲဒီအီးမေးလ်နဲ့ ဝင်ပြီး My courses ကို နှိပ်ပါ။' },
+  { number: '1', title: 'Choose a course', body: 'Contact us on Messenger or Viber and pay for your course there.' },
+  { number: '2', title: 'Send your email', body: 'Send the email you will use to sign in in the same chat.' },
+  { number: '3', title: 'Start learning', body: 'Once your course is opened, sign in with that email and open My courses.' },
 ] as const;
-export const SAME_EMAIL_NOTE = 'အကောင့်မရှိသေးရင် ပေးထားတဲ့ အီးမေးလ်နဲ့ပဲ အကောင့်ဖွင့်ပါ။';
+export const SAME_EMAIL_NOTE = 'If you do not have an account yet, create one with the same email you sent us.';
 
 /** Static three steps. `actions` adds buttons under a step (full page only); `cards` draws each step as a bordered card. */
 export function EnrollSteps({ as: Title = 'h3', cards = false, actions = [] }: { as?: 'h2' | 'h3'; cards?: boolean; actions?: readonly ReactNode[] }) {
-  return <ol lang="my" className={`grid md:grid-cols-3 ${cards ? 'gap-4' : 'gap-5 md:gap-8'}`}>
+  return <ol className={`grid md:grid-cols-3 ${cards ? 'gap-4' : 'gap-5 md:gap-8'}`}>
     {ENROLL_STEPS.map((step, index) => <li key={step.number} className={`flex min-w-0 flex-col ${cards ? 'rounded-lg border p-4 md:p-5' : ''}`}>
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground text-lg font-semibold text-background">{step.number}</span>
@@ -27,7 +27,7 @@ export function EnrollSteps({ as: Title = 'h3', cards = false, actions = [] }: {
 }
 
 export function SameEmailNote({ className = '' }: { className?: string }) {
-  return <p lang="my" className={`flex items-start gap-3 rounded-lg bg-surface px-4 py-3 text-[15px] leading-8 ${className}`}>
+  return <p className={`flex items-start gap-3 rounded-lg bg-surface px-4 py-3 text-[15px] leading-8 ${className}`}>
     <Mail aria-hidden="true" className="mt-2 size-4 shrink-0" />
     <span>{SAME_EMAIL_NOTE}</span>
   </p>;

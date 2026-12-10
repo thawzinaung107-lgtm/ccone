@@ -9,20 +9,20 @@ type Step = { caption: string; image?: string };
 type Flow = { id: string; title: string; steps: Step[] };
 // IDs are public deep links (/how-it-works#guide-account, #guide-payment, #guide-password): never rename them.
 const flows: Flow[] = [
-  { id: 'guide-account', title: 'အကောင့်ဖွင့်နည်း', steps: [
-    { caption: 'Sign in စာမျက်နှာမှာ Create an account ကိုနှိပ်ပါ။' },
-    { caption: 'အီးမေးလ်၊ Viber / ဖုန်းနံပါတ်နဲ့ စကားဝှက်ကို ထည့်ပါ။ စကားဝှက်က အနည်းဆုံး 10 လုံး၊ အင်္ဂလိပ်စာလုံးနဲ့ နံပါတ် ပါရပါမယ်။' },
-    { caption: 'အီးမေးလ်ထဲ ရောက်လာတဲ့ ကုဒ်ကို ထည့်ပြီး Verify email ကိုနှိပ်ပါ။' },
-    { caption: 'နောက်တစ်ခါဝင်ရင် အီးမေးလ်နဲ့ စကားဝှက်ထည့်ပြီး Sign in ကိုနှိပ်ပါ။' },
+  { id: 'guide-account', title: 'How to create an account', steps: [
+    { caption: 'On the Sign in page, choose Create an account.' },
+    { caption: 'Enter your email, Viber / phone number and password. Your password needs at least 10 characters, including a letter and a number.' },
+    { caption: 'Enter the code sent to your email and choose Verify email.' },
+    { caption: 'Next time, enter your email and password and choose Sign in.' },
   ] },
-  { id: 'guide-payment', title: 'သင်တန်းကြည့်နည်း', steps: [
-    { caption: 'All courses မှာ သင်တန်းကိုနှိပ်ပြီး ဈေးနှုန်းနဲ့ ကြည့်ခွင့်ရက်ကို ကြည့်ပါ။' },
-    { caption: 'သင်တန်းဖွင့်ပေးပြီးရင် My courses မှာ ပေါ်လာပါမယ်။ သင်ခန်းစာကိုနှိပ်ပြီး ကြည့်ပါ။' },
-    { caption: 'သင်တန်းမပေါ်သေးရင် ပေးထားတဲ့ အီးမေးလ်နဲ့ ဝင်ထားတာ ဟုတ်မဟုတ် စစ်ပါ။ မရသေးရင် Messenger / Viber ကနေ မေးပါ။' },
+  { id: 'guide-payment', title: 'How to access a course', steps: [
+    { caption: 'Choose a course from All courses and check its price and access period.' },
+    { caption: 'Once your course is opened, it appears in My courses. Select a lesson to watch it.' },
+    { caption: 'If the course does not appear, check that you signed in with the email you sent us. Contact us on Messenger or Viber if you still need help.' },
   ] },
-  { id: 'guide-password', title: 'စကားဝှက်မေ့သွားရင်', steps: [
-    { caption: 'Sign in စာမျက်နှာမှာ Forgot password? ကိုနှိပ်ပါ။ အီးမေးလ်ထည့်ပြီး Send reset link ကိုနှိပ်ပါ။' },
-    { caption: 'အီးမေးလ်ထဲက လင့်ခ်ကိုဖွင့်ပါ။ စကားဝှက်အသစ်ကို နှစ်ခါထည့်ပြီး သိမ်းပါ။' },
+  { id: 'guide-password', title: 'If you forgot your password', steps: [
+    { caption: 'On the Sign in page, choose Forgot password?, enter your email and select Send reset link.' },
+    { caption: 'Open the link in your email, enter your new password twice and save it.' },
   ] },
 ];
 const ids = flows.map(f => f.id);
@@ -42,8 +42,8 @@ export function GuideHelp() {
     window.addEventListener('hashchange', apply);
     return () => window.removeEventListener('hashchange', apply);
   }, [hash]);
-  return <section lang="my" aria-labelledby="guide-help" className="mt-10 border-t pt-8">
-    <h2 id="guide-help" className="text-xl font-semibold leading-9">အကူအညီ လိုရင်</h2>
+  return <section aria-labelledby="guide-help" className="mt-10 border-t pt-8">
+    <h2 id="guide-help" className="text-xl font-semibold leading-9">Need help?</h2>
     <div className="mt-3 divide-y border-y">
       {flows.map(flow => <details key={flow.id} id={flow.id} open={open === flow.id} onToggle={e => { const now = e.currentTarget.open; setOpen(cur => now ? flow.id : cur === flow.id ? null : cur); }} className="group scroll-mt-4">
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base font-medium leading-8 [&::-webkit-details-marker]:hidden">{flow.title}<ChevronDown aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-180" /></summary>
@@ -53,7 +53,7 @@ export function GuideHelp() {
             {step.image && <img src={step.image} alt="" loading="lazy" decoding="async" width={340} height={440} className="ml-10 mt-3 h-auto w-[calc(100%-2.5rem)] max-w-[300px] rounded-md border" />}
           </li>)}
         </ol>
-        {flow.id === 'guide-password' && <Link to="/auth" search={{ mode: 'forgot' }} className="mb-6 inline-flex min-h-11 items-center text-[15px] underline underline-offset-4">စကားဝှက်အသစ် လုပ်ရန် →</Link>}
+        {flow.id === 'guide-password' && <Link to="/auth" search={{ mode: 'forgot' }} className="mb-6 inline-flex min-h-11 items-center text-[15px] underline underline-offset-4">Reset your password →</Link>}
       </details>)}
     </div>
   </section>;
@@ -63,5 +63,5 @@ export function LearningGuideVideo() {
   const { data } = useSuspenseQuery(academyQuery);
   const media = guideVideo(data.settings.find(s => s.key === 'learning_guide_video' && s.published)?.value);
   if (!media) return null;
-  return <section className="mt-10 max-w-3xl"><h2 className="mb-4 text-xl font-semibold leading-9" lang="my">ဗီဒီယိုနဲ့ ကြည့်ရန်</h2>{media.kind === 'mp4' ? <video controls preload="none" src={media.url} className="aspect-video w-full" /> : <iframe title="How to start learning" src={media.url} loading="lazy" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="aspect-video w-full border-0" />}</section>;
+  return <section className="mt-10 max-w-3xl"><h2 className="mb-4 text-xl font-semibold leading-9">Watch the guide video</h2>{media.kind === 'mp4' ? <video controls preload="none" src={media.url} className="aspect-video w-full" /> : <iframe title="How to start learning" src={media.url} loading="lazy" allow="fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="aspect-video w-full border-0" />}</section>;
 }

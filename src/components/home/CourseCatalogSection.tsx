@@ -20,9 +20,9 @@ export function CourseCatalogSection({ query = "", selectedFilter = "All courses
   if (visible.length === 0) {
     return (
       <div className="flex w-full flex-col items-start gap-3 rounded-2xl border border-border bg-surface p-[22px]">
-        <p className="text-[19px] font-medium leading-[28.5px] text-ink">ရှာဖွေမှုနှင့် ကိုက်ညီသော သင်တန်း မရှိသေးပါ။</p>
-        <p className="text-sm leading-[21px] text-muted-foreground">အခြားအမည် သို့မဟုတ် အကြောင်းအရာဖြင့် ရှာပါ။</p>
-        <Button type="button" onClick={onReset} className={dark}>သင်တန်းအားလုံး ပြန်ကြည့်ရန်</Button>
+        <p className="text-[19px] font-medium leading-[28.5px] text-ink">No courses match your search.</p>
+        <p className="text-sm leading-[21px] text-muted-foreground">Try a different title or topic.</p>
+        <Button type="button" onClick={onReset} className={dark}>Show all courses</Button>
       </div>
     );
   }
@@ -41,19 +41,19 @@ export function CourseCatalogSection({ query = "", selectedFilter = "All courses
             <header className={compact ? "flex w-full flex-col items-start gap-1" : "flex w-full flex-col items-start gap-[15px] rounded-[13px] bg-surface p-[22px]"}>
               <p className="text-[13px] leading-[19.5px] text-muted-foreground">{c.number}</p>
               {compact ? <h3 className="text-xl font-semibold leading-7 text-ink">{c.title}</h3> : <h2 className={`font-semibold text-ink ${c.titleClassName}`}>{c.title}</h2>}
-              {!compact && <p className="text-sm leading-[21px] text-muted-foreground">မှတ်တမ်းတင်ထားသော ဗီဒီယိုသင်ခန်းစာများ</p>}
+              {!compact && <p className="text-sm leading-[21px] text-muted-foreground">Recorded video lessons</p>}
             </header>
             <p className="w-full text-sm leading-[21px] text-muted-foreground">{c.description}</p>
             {priceLine(c) && <p className="w-full text-base font-semibold leading-6 text-ink">{priceLine(c)}</p>}
             {!compact && <dl className="flex w-full items-start gap-3.5 text-[13px] leading-[19.5px] text-muted-foreground">
-              <div className="w-[120px]"><dt className="sr-only">လေ့လာမှုပုံစံ</dt><dd>ကိုယ်ပိုင်အချိန်ဖြင့်</dd></div>
-              <div className="w-[181px]"><dt className="sr-only">ဝင်ကြည့်ခွင့်</dt><dd>သတ်မှတ်ကာလအတွင်း</dd></div>
+              <div className="w-[120px]"><dt className="sr-only">Learning format</dt><dd>Self-paced</dd></div>
+              <div className="w-[181px]"><dt className="sr-only">Access</dt><dd>Limited term</dd></div>
             </dl>}
             <Button
               asChild
               className={`w-[157px] ${dark}`}
             >
-              <Link to="/courses/$slug" params={{ slug: c.slug }}>သင်တန်း ကြည့်ရန်</Link>
+              <Link to="/courses/$slug" params={{ slug: c.slug }}>View course</Link>
             </Button>
           </CardContent>
         </Card>
