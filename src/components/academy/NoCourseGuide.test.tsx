@@ -8,9 +8,9 @@ vi.mock('@/integrations/supabase/client',()=>({supabase:{}}));
 const courses=[{id:'1',slug:'strategy',title:'AI Marketing Strategy',description:'',price_mmk:75000,price_approved:true,access_days:30},{id:'2',slug:'draft',title:'Unpriced',description:'',price_mmk:null,price_approved:false,access_days:null}];
 it('student without a course sees guidance, their email, contacts and the priced course list, and no counters, payment or redeem action',()=>{
   render(<NoCourseGuide email="new@example.test" courses={courses} settings={[{key:'contact_messenger_url',value:'https://m.me/page',published:true},{key:'contact_viber',value:'09123456789',published:true}]}/>);
-  expect(screen.getByText(DEFAULT_ENROLL_GUIDANCE).getAttribute('lang')).toBe('my');expect(screen.getByText('new@example.test')).toBeTruthy();
-  expect(screen.getByRole('link',{name:'Messenger မှ သင်တန်းအပ်ရန်'})).toBeTruthy();expect(screen.getByRole('link',{name:/Viber မှ သင်တန်းအပ်ရန်/})).toBeTruthy();
-  expect(screen.getByText('75,000 MMK · 30 ရက် ဝင်ကြည့်ခွင့်')).toBeTruthy();expect(screen.queryByText('Unpriced')).toBeNull();
+  expect(screen.getByText(DEFAULT_ENROLL_GUIDANCE)).toBeTruthy();expect(screen.getByText('new@example.test')).toBeTruthy();
+  expect(screen.getByRole('link',{name:'Enroll via Messenger'})).toBeTruthy();expect(screen.getByRole('link',{name:/Enroll via Viber/})).toBeTruthy();
+  expect(screen.getByText('75,000 MMK · 30 days access')).toBeTruthy();expect(screen.queryByText('Unpriced')).toBeNull();
   for(const t of [/continue learning/i,/redeem/i,/payment/i,/Active courses/,/Lessons completed/])expect(screen.queryByText(t)).toBeNull();
 });
 it('owner-published guidance replaces the default wording',()=>{

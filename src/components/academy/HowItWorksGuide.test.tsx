@@ -21,16 +21,16 @@ it('shows exactly the three owner-approved steps, in order', () => {
   render(<EnrollSteps />);
   const items = screen.getAllByRole('listitem');
   expect(items).toHaveLength(3);
-  expect(ENROLL_STEPS.map(s => s.title)).toEqual(['သင်တန်းရွေးပါ', 'အီးမေးလ်ပို့ပါ', 'စတင်လေ့လာပါ']);
+  expect(ENROLL_STEPS.map(s => s.title)).toEqual(['Choose a course', 'Send your email', 'Start learning']);
   items.forEach((item, i) => { expect(within(item).getByText(ENROLL_STEPS[i]!.body)).toBeVisible(); });
 });
 
 it('keeps the steps and same-email note visible while contact links are still loading', () => {
   render(<HowItWorksGuide />);
-  expect(screen.getByRole('heading', { level: 1, name: 'သင်တန်းအပ်နည်း' })).toBeVisible();
-  expect(screen.getAllByRole('heading', { level: 2 }).slice(0, 3).map(h => h.textContent)).toEqual(['1. သင်တန်းရွေးပါ', '2. အီးမေးလ်ပို့ပါ', '3. စတင်လေ့လာပါ']);
-  expect(screen.getByText('အကောင့်မရှိသေးရင် ပေးထားတဲ့ အီးမေးလ်နဲ့ပဲ အကောင့်ဖွင့်ပါ။')).toBeVisible();
-  expect(screen.getByRole('link', { name: 'သင်တန်းများ ကြည့်ရန်' })).toHaveAttribute('href', '/courses');
+  expect(screen.getByRole('heading', { level: 1, name: 'How to enroll' })).toBeVisible();
+  expect(screen.getAllByRole('heading', { level: 2 }).slice(0, 3).map(h => h.textContent)).toEqual(['1. Choose a course', '2. Send your email', '3. Start learning']);
+  expect(screen.getByText('If you do not have an account yet, create one with the same email you sent us.')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Browse courses' })).toHaveAttribute('href', '/courses');
   expect(screen.queryByText(/redeem|receipt|payment/i)).toBeNull();
 });
 
@@ -38,7 +38,7 @@ it('uses the published Messenger and Viber contacts, and the support email only 
   const { unmount } = render(<GuideContacts settings={published} />);
   expect(screen.getByRole('link', { name: /Messenger/ })).toHaveAttribute('href', 'https://m.me/collin.consulting.mm');
   expect(screen.getByRole('link', { name: /Viber/ })).toHaveAttribute('href', 'viber://chat?number=%2B959784746749');
-  expect(screen.queryByRole('link', { name: /အီးမေးလ်နဲ့/ })).toBeNull();
+  expect(screen.queryByRole('link', { name: /Contact us by email/ })).toBeNull();
   unmount();
   render(<GuideContacts settings={[{ ...published[0]!, published: false }]} />);
   expect(screen.getAllByRole('link')).toHaveLength(1);
@@ -47,13 +47,13 @@ it('uses the published Messenger and Viber contacts, and the support email only 
 
 it('offers sign-in to visitors and My courses to signed-in learners, never both', () => {
   const { unmount } = render(<GuideAccountActions />);
-  expect(screen.getByRole('link', { name: 'အကောင့်ဝင်ရန်' })).toHaveAttribute('href', '/auth');
-  expect(screen.getByRole('link', { name: 'အကောင့်အသစ် ဖွင့်ရန်' })).toHaveAttribute('href', '/auth?mode=signup');
+  expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth');
+  expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/auth?mode=signup');
   unmount();
   mocks.user = { id: 'u1' };
   render(<GuideAccountActions />);
   expect(screen.getByRole('link', { name: /My courses/ })).toHaveAttribute('href', '/dashboard');
-  expect(screen.queryByRole('link', { name: 'အကောင့်ဝင်ရန်' })).toBeNull();
+  expect(screen.queryByRole('link', { name: 'Sign in' })).toBeNull();
 });
 
 it('keeps extra help closed, and opens the matching section for each existing deep link', () => {

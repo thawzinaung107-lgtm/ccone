@@ -60,12 +60,12 @@ export function AuthPage() {
   function go(m: Mode) { setMode(m); setError(''); setNotice(''); setTouched(false); setPassword(''); setConfirm(''); setCode(''); }
 
   const eErr = touched ? emailError(email) : null;
-  const pErr = touched && mode === 'signup' ? passwordError(password) : touched && mode === 'signin' && !password ? 'စကားဝှက် ထည့်ပါ။' : null;
+  const pErr = touched && mode === 'signup' ? passwordError(password) : touched && mode === 'signin' && !password ? 'Enter your password.' : null;
   const cErr = touched && mode === 'signup' ? confirmError(password, confirm) : null;
   const phErr = touched && mode === 'signup' ? phoneError(phone) : null;
   const oErr = touched && mode === 'verify' ? otpError(code) : null;
 
-  async function run(fn: () => Promise<void>) { if (busy) return; setBusy(true); setError(''); setNotice(''); try { await fn(); } catch { cancelAnnouncementLogin(); setError('အင်တာနက်စစ်ပြီး ပြန်ကြိုးစားပါ။'); } finally { setBusy(false); } }
+  async function run(fn: () => Promise<void>) { if (busy) return; setBusy(true); setError(''); setNotice(''); try { await fn(); } catch { cancelAnnouncementLogin(); setError('Check your connection and try again.'); } finally { setBusy(false); } }
 
   function onSignIn(e: FormEvent) { e.preventDefault(); setTouched(true); if (emailError(email) || !password) return; void run(async () => {
     beginAnnouncementLogin();
@@ -115,7 +115,7 @@ export function AuthPage() {
     {mode === 'signup' && <form noValidate onSubmit={onSignUp} className="mt-8 space-y-4">
       {emailInput}
       <Field id="phone" label="Viber / phone number" error={phErr} hint="We use this to confirm your enrollment on Viber."><Input id="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} placeholder="09…" value={phone} onChange={e => setPhone(e.target.value)} aria-invalid={!!phErr} aria-describedby={phErr ? 'phone-error' : 'phone-hint'} className="h-11" /></Field>
-      <Field id="new-password" label="Password" error={pErr} hint={`အနည်းဆုံး ${PASSWORD_MIN} လုံး၊ အင်္ဂလိပ်စာလုံးနဲ့ နံပါတ်ပါရပါမယ်။`}><Input id="new-password" type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} aria-invalid={!!pErr} aria-describedby={pErr ? 'new-password-error' : 'new-password-hint'} className="h-11" /></Field>
+      <Field id="new-password" label="Password" error={pErr} hint={`At least ${PASSWORD_MIN} characters, with a letter and a number.`}><Input id="new-password" type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} aria-invalid={!!pErr} aria-describedby={pErr ? 'new-password-error' : 'new-password-hint'} className="h-11" /></Field>
       <Field id="confirm-password" label="Confirm password" error={cErr}><Input id="confirm-password" type="password" autoComplete="new-password" value={confirm} onChange={e => setConfirm(e.target.value)} aria-invalid={!!cErr} className="h-11" /></Field>
       {submit('Create account')}
       <p className="text-sm">Already have an account? {link('Sign in', 'signin')}</p>

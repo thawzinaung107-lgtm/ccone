@@ -1,8 +1,8 @@
 export function paymentError(error:unknown):string {
  const text=error instanceof Error?error.message:typeof error==='string'?error:error&&typeof error==='object'&&'message' in error&&typeof error.message==='string'?error.message:'';
- if(/missing receipt|upload your receipt|receipt.*required/i.test(text))return 'ငွေလွှဲပြေစာပုံကို အရင်ရွေးပေးပါ။';
- if(/already|duplicate|pending order/i.test(text))return 'ပြေစာပို့ပြီးပါပြီ။ Payment history မှာ စစ်ဆေးမှုရလဒ်ကို ကြည့်ပါ။';
- if(/upload/i.test(text))return 'ပုံတင်မရသေးပါ။ အင်တာနက်စစ်ပြီး ထပ်တင်ပေးပါ။';
- return 'ပြေစာပို့မရသေးပါ။ အင်တာနက်စစ်ပြီး ပြန်ကြိုးစားပါ။';
+ if(/missing receipt|upload your receipt|receipt.*required/i.test(text))return 'Choose a receipt file first.';
+ if(/already|duplicate|pending order/i.test(text))return 'Receipt already submitted. Check Payment history for the review result.';
+ if(/upload/i.test(text))return 'Upload failed. Check your connection and try again.';
+ return 'Could not submit the receipt. Check your connection and try again.';
 }
-export const receiptValidationMessage='JPG၊ PNG ဒါမှမဟုတ် PDF ဖိုင်ကို ရွေးပါ။ 10 MB ထက် မကြီးရပါ။';
+export const receiptValidationMessage='Choose a JPG, PNG or PDF file smaller than 10 MB.';

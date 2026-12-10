@@ -32,18 +32,18 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <main lang="my" className="min-h-screen bg-background px-4 py-4 md:px-11 md:py-8">
+    <main className="min-h-screen bg-background px-4 py-4 md:px-11 md:py-8">
       <div className="mx-auto w-full max-w-[1352px]">
         <header className="mb-6"><NavigationSection /></header>
         <section aria-label="Academy highlights"><DealsAndUpdatesHeroSection /></section>
         <DeferredPublicSection fallback={<div className="py-8 md:py-10"><CourseCardsLoading /></div>}><ProgressivePublicData fallback={<div className="py-8 md:py-10"><CourseCardsLoading /></div>}><FeaturedCoursesSection /></ProgressivePublicData></DeferredPublicSection>
-        <section id="how-it-works" aria-labelledby="learning-heading" lang="my" className="scroll-mt-6 border-t py-7 md:py-9">
+        <section id="how-it-works" aria-labelledby="learning-heading" className="scroll-mt-6 border-t py-7 md:py-9">
           <h2 id="learning-heading" className="mb-5 text-2xl font-semibold leading-[1.6]">{ENROLL_HEADING}</h2>
           <EnrollSteps />
           <SameEmailNote className="mt-5" />
           <div className="mt-5 flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:items-center">
-            <Button asChild className="h-auto min-h-12 px-5 py-2 text-[15px] leading-7"><Link to="/courses">သင်တန်းများ ကြည့်ရန် →</Link></Button>
-            <Link to="/how-it-works" className="inline-flex min-h-11 items-center text-[15px] leading-7 underline underline-offset-4">အသေးစိတ် ကြည့်ရန်</Link>
+            <Button asChild className="h-auto min-h-12 px-5 py-2 text-[15px] leading-7"><Link to="/courses">Browse courses →</Link></Button>
+            <Link to="/how-it-works" className="inline-flex min-h-11 items-center text-[15px] leading-7 underline underline-offset-4">Learn more</Link>
           </div>
         </section>
         <SiteFooter />
