@@ -15,13 +15,13 @@ beforeEach(() => { vi.clearAllMocks(); mocks.user = null; mocks.loading = false;
 it('allows sign-in navigation while the background session check is pending', async () => {
   mocks.loading = true;
   render(<AccountButton />);
-  const button = screen.getByRole('link', { name: 'Sign in' });
+  const button = screen.getByRole('link', { name: 'အကောင့်ဝင်ရန်' });
   expect(button).toHaveAttribute('href','/auth'); fireEvent.click(button);
   await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: '/auth' }));
 });
 it('signed-out visitors go to the email sign-in page, never Google', async () => {
   render(<AccountButton />);
-  fireEvent.click(screen.getByRole('link', { name: 'Sign in' }));
+  fireEvent.click(screen.getByRole('link', { name: 'အကောင့်ဝင်ရန်' }));
   await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: '/auth' }));
   expect(mocks.oauth).not.toHaveBeenCalled();
   expect(mocks.loaded).not.toHaveBeenCalled();
@@ -30,7 +30,7 @@ it('signed-in visitors can sign out from the homepage, clearing cached data firs
   mocks.user = { id: 'u1' };
   mocks.signOut.mockResolvedValue({ error: null });
   render(<AccountButton />);
-  fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+  fireEvent.click(screen.getByRole('button', { name: 'အကောင့်ထွက်ရန်' }));
   await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith({ to: '/auth', replace: true }));
   expect(mocks.clear).toHaveBeenCalled();
   expect(mocks.signOut).toHaveBeenCalled();

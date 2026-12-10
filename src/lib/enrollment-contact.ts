@@ -35,5 +35,5 @@ export function contactSettingError(key: string, value: string): string | null {
 export const DEFAULT_ENROLL_GUIDANCE = 'သင်တန်းအပ်ပြီးသားဆိုရင် အပ်တုန်းက ပေးခဲ့တဲ့ အီးမေးလ်နဲ့ ဝင်ထားလား စစ်ပါ။ သင်တန်းမပေါ်သေးရင် Messenger ဒါမှမဟုတ် Viber ကနေ ဆက်သွယ်ပါ။';
 export function enrollmentOpen(course: { price_mmk: number | null; price_approved: boolean; access_days: number | null }) { return course.price_mmk !== null && course.price_approved && !!course.access_days && course.access_days > 0; }
 export function priceLine(course: { price_mmk: number | null; price_approved: boolean; access_days: number | null }): string | null {
-  return enrollmentOpen(course) ? `${course.price_mmk!.toLocaleString('en')} MMK · ${course.access_days} days access` : null;
+  return enrollmentOpen(course) ? `${course.price_mmk!.toLocaleString('en')} MMK · ${course.access_days} ရက် ဝင်ကြည့်ခွင့်` : null;
 }

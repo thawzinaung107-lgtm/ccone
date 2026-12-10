@@ -25,13 +25,14 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.ccone.app/" }],
   }),
   component: Home,
 });
 
 function Home() {
   return (
-    <main className="min-h-screen bg-background px-4 py-4 md:px-11 md:py-8">
+    <main lang="my" className="min-h-screen bg-background px-4 py-4 md:px-11 md:py-8">
       <div className="mx-auto w-full max-w-[1352px]">
         <header className="mb-6"><NavigationSection /></header>
         <section aria-label="Academy highlights"><DealsAndUpdatesHeroSection /></section>
