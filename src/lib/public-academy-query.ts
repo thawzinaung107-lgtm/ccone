@@ -16,5 +16,5 @@ export function prefetchAcademy(cache: QueryClient) {
 }
 
 export function isProgressivePublicPath(path: string) {
-  return path === '/' || path === '/courses' || path === '/about' || path === '/how-it-works' || path.startsWith('/courses/');
+  return path === '/' || path === '/courses' || path === '/about' || path === '/how-it-works' || path === '/faq' || path === '/terms' || path === '/privacy' || path.startsWith('/courses/');
 }

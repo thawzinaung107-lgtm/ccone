@@ -27,7 +27,7 @@ describe('enrollment contacts',()=>{
 describe('course price line',()=>{
   const c={price_mmk:75000,price_approved:true,access_days:30};
   it('shows price and access days only for an approved, complete offer',()=>{
-    expect(priceLine(c)).toBe('75,000 MMK · 30 days access');expect(enrollmentOpen(c)).toBe(true);
+    expect(priceLine(c)).toBe('75,000 MMK · 30 ရက် ဝင်ကြည့်ခွင့်');expect(enrollmentOpen(c)).toBe(true);
     for(const x of [{...c,price_approved:false},{...c,price_mmk:null},{...c,access_days:null},{...c,access_days:0}])expect(priceLine(x)).toBeNull();
   });
 });

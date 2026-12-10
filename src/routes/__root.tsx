@@ -30,23 +30,23 @@ function OptionalNotifications({ children, popupEnabled }: { children: ReactNode
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">စာမျက်နှာ မတွေ့ပါ</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          သင်ရှာသော စာမျက်နှာ မရှိတော့ပါ သို့မဟုတ် နေရာပြောင်းထားပါသည်။
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            ပင်မစာမျက်နှာသို့
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -58,13 +58,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          စာမျက်နှာ ဖွင့်၍မရပါ
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong. Try again or go to the home page.
+          ချို့ယွင်းချက်တစ်ခု ဖြစ်ပေါ်ခဲ့သည်။ ပြန်စမ်းကြည့်ပါ သို့မဟုတ် ပင်မစာမျက်နှာသို့ သွားပါ။
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -74,17 +74,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            ပြန်စမ်းကြည့်ရန်
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            ပင်မစာမျက်နှာသို့
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -109,9 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; init
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Collin AI Marketing Academy" },
-      { name: "description", content: "Practical AI marketing courses with self-paced recorded lessons." },
+      { name: "description", content: "AI Marketing သင်တန်းများကို မှတ်တမ်းတင်ထားသော သင်ခန်းစာများဖြင့် ကိုယ်ပိုင်အချိန်အတိုင်း လေ့လာပါ။" },
       { property: "og:title", content: "Collin AI Marketing Academy" },
-      { property: "og:description", content: "Practical AI marketing courses with self-paced recorded lessons." },
+      { property: "og:description", content: "AI Marketing သင်တန်းများကို မှတ်တမ်းတင်ထားသော သင်ခန်းစာများဖြင့် ကိုယ်ပိုင်အချိန်အတိုင်း လေ့လာပါ။" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
           ],
@@ -132,14 +132,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; init
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
-    <html lang="en">
+    <html lang={isProgressivePublicPath(pathname) ? 'my' : 'en'}>
       <head>
         <HeadContent />
         <style>{`.academy-boot{min-height:100vh;padding:32px 24px;font-family:Arial,sans-serif}.academy-boot-brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600}.academy-boot-block{margin-top:32px;max-width:960px;height:240px;background:var(--surface);border:1px solid var(--border)}body:has(main)>.academy-boot,body:has([data-app-screen])>.academy-boot{display:none}`}</style>
       </head>
       <body>
-        <div className="academy-boot" role="status" aria-label="Loading Collin AI Marketing Academy"><div className="academy-boot-brand"><img src={logo.url} width="32" height="32" alt=""/>Collin AI Marketing Academy</div><p>Loading…</p><div aria-hidden="true" className="academy-boot-block"/></div>
+        <div className="academy-boot" role="status" aria-label="Collin AI Marketing Academy ဖွင့်နေသည်"><div className="academy-boot-brand"><img src={logo.url} width="32" height="32" alt=""/>Collin AI Marketing Academy</div><p>ဖွင့်နေသည်…</p><div aria-hidden="true" className="academy-boot-block"/></div>
         {children}
         <Scripts />
       </body>

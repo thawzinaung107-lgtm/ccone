@@ -28,7 +28,7 @@ describe('public catalog loading', () => {
     await background; expect(mock.read).toHaveBeenCalledTimes(2); cache.clear();
   });
   it('only skips blocking identity work for the requested public data pages', () => {
-    for (const path of ['/', '/courses', '/courses/ai-coding', '/about']) expect(isProgressivePublicPath(path)).toBe(true);
+    for (const path of ['/', '/courses', '/courses/ai-coding', '/about', '/how-it-works', '/faq', '/terms', '/privacy']) expect(isProgressivePublicPath(path)).toBe(true);
     for (const path of ['/dashboard', '/admin/courses', '/learn/ai-coding', '/payments']) expect(isProgressivePublicPath(path)).toBe(false);
   });
 });

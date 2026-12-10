@@ -13,9 +13,9 @@ import { scrollToSection } from "./scroll";
 import { responsiveImage } from "./responsive-images";
 
 const slides = [
-  { title: "Course news", body: "News and confirmed offers appear here.", image: heroImg.url },
-  { title: "AI Marketing Strategy", body: "Plan campaigns and research audiences with AI.", image: strategyImg.url },
-  { title: "AI Content Creation", body: "Make content and marketing assets with AI tools.", image: creationImg.url },
+  { title: "သင်တန်းသတင်း", body: "သင်တန်းသတင်းနှင့် အတည်ပြုထားသော အစီအစဉ်များကို ဤနေရာတွင် ဖော်ပြပါမည်။", image: heroImg.url },
+  { title: "AI Marketing Strategy", body: "AI ဖြင့် campaign များ စီစဉ်ပြီး ပရိသတ်ကို လေ့လာပါ။", image: strategyImg.url },
+  { title: "AI Content Creation", body: "AI Tools ဖြင့် content နှင့် marketing ပစ္စည်းများ ဖန်တီးပါ။", image: creationImg.url },
 ];
 const chip =
   "h-auto rounded-[10px] border-hero-chip-border bg-hero-chip p-3 text-sm font-normal leading-[21px] text-hero-foreground hover:bg-hero-chip-hover hover:text-hero-foreground";
@@ -55,9 +55,9 @@ export function DealsAndUpdatesHeroSection() {
       <div className="flex min-h-[420px] flex-col justify-between gap-5 p-5 sm:p-8 md:min-h-[410px] md:p-10">
         <div className="flex max-w-2xl flex-col items-start gap-4 md:max-w-[58%] lg:max-w-[54%]">
           <h1 className="text-3xl font-semibold leading-tight md:text-5xl">Collin AI Marketing Academy</h1>
-          <p className="text-base leading-6 text-hero-muted">Recorded courses in AI marketing strategy and content creation.</p>
+          <p lang="my" className="text-base leading-7 text-hero-muted">AI Marketing Strategy နှင့် Content Creation ကို မှတ်တမ်းတင်ထားသော သင်ခန်းစာများဖြင့် လေ့လာပါ။</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild className="min-h-11 bg-background text-hero hover:bg-background/90"><Link to="/courses">Browse all courses →</Link></Button>
+            <Button asChild className="min-h-11 bg-background text-hero hover:bg-background/90"><Link to="/courses">သင်တန်းအားလုံး ကြည့်ရန် →</Link></Button>
             <Button type="button" variant="outline" onClick={() => scrollToSection("how-it-works")} className={chip}><span lang="my" className="leading-7">{ENROLL_HEADING}</span></Button>
           </div>
           <p className="text-sm leading-6 text-hero-muted">{configured?.title || slide?.title}</p>
